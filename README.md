@@ -8,13 +8,18 @@ Hands-on cybersecurity labs I have completed and documented. Each lab includes t
 
 | # | Lab | Focus Area | Tools | Write-up |
 |---|-----|------------|-------|----------|
-| — | *Labs coming soon* | | | |
+| 01 | **Cryptolab** | Applied Cryptography, PKI, Password Auditing | OpenSSL, Apache2, John the Ripper, Bash | [View →](labs/01-cryptography-lab/README.md) |
 
 ---
 
 ## 🧰 Tools & Technologies
 
-*This section grows as labs are added.*
+![OpenSSL](https://img.shields.io/badge/OpenSSL-721412?logo=openssl&logoColor=white)
+![Apache](https://img.shields.io/badge/Apache2-D22128?logo=apache&logoColor=white)
+![John the Ripper](https://img.shields.io/badge/John%20the%20Ripper-black)
+![Bash](https://img.shields.io/badge/Bash-4EAA25?logo=gnubash&logoColor=white)
+![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?logo=ubuntu&logoColor=white)
+![Nutanix](https://img.shields.io/badge/Nutanix-024DA1?logo=nutanix&logoColor=white)
 
 ---
 
