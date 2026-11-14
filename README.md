@@ -9,6 +9,7 @@ Hands-on cybersecurity labs I have completed and documented. Each lab includes t
 | # | Lab | Focus Area | Tools | Write-up |
 |---|-----|------------|-------|----------|
 | 01 | **Cryptolab** | Applied Cryptography, PKI, Password Auditing | OpenSSL, Apache2, John the Ripper, Bash | [View →](labs/01-cryptography-lab/README.md) |
+| 02 | **Phishing** | Social Engineering, Threat Intel, Email Auth | Apache2, OpenSSL, DMARC/DKIM/SPF | [View →](labs/02-phishing-lab/README.md) |
 
 ---
 
