@@ -13,7 +13,7 @@
 
 ## 🎯 Objective
 
-In this lab, the team was tasked with assisting in the administration of a start-up tech firm, Hands' Hardy Hardware. The work included updating the system's cryptographic libraries and comparing symmetric encryption modes, such as ECB and CFB, to demonstrate data pattern leakage. A secure webpage was also established by generating a self-signed Root CA and configuring an Apache2 Virtual Host to serve content over HTTPS on port 443. The lab concluded with a password audit using John the Ripper and verification of file integrity through the Blake2b512 algorithm.
+In this lab, the team was tasked with assisting in the administration of a start-up tech firm. The work included updating the system's cryptographic libraries and comparing symmetric encryption modes, such as ECB and CFB, to demonstrate data pattern leakage. A secure webpage was also established by generating a self-signed Root CA and configuring an Apache2 Virtual Host to serve content over HTTPS on port 443. The lab concluded with a password audit using John the Ripper and verification of file integrity through the Blake2b512 algorithm.
 
 ## 🧰 Tools Used
 
@@ -69,7 +69,7 @@ source /etc/environment
 
 ## 2. Modes of Operation (ECB vs. CFB)
 
-With the custom installation of OpenSSL 1.1.1w finalized and the system environment successfully configured, the focus shifts to the practical application of cryptographic modes. To address the security concerns regarding the proposed use of Camellia-256 in Electronic Code Book (ECB) mode, a series of image processing and encryption tasks were performed. By generating a custom BMP image for Hands Hardy Hardware and applying both ECB and Cipher Feedback (CFB) modes, a visual comparison can be established to demonstrate the structural vulnerabilities of ECB mode versus the diffusion provided by CFB.
+With the custom installation of OpenSSL 1.1.1w finalized and the system environment successfully configured, the focus shifts to the practical application of cryptographic modes. To address the security concerns regarding the proposed use of Camellia-256 in Electronic Code Book (ECB) mode, a series of image processing and encryption tasks were performed. By generating a custom BMP company logo image and applying both ECB and Cipher Feedback (CFB) modes, a visual comparison can be established to demonstrate the structural vulnerabilities of ECB mode versus the diffusion provided by CFB.
 
 **Key commands**
 
@@ -112,7 +112,7 @@ The command `(dd if=w count=y; dd if=x skip=y) > z` was used to replace the head
 
 ## 3. Password Protected File
 
-Following the comparative analysis of encryption modes, this section focuses on real-world recovery scenarios involving an encrypted administrative file left by a previous administrator. To retrieve the contents of catalina.txt.secret, leveraging the known parameters of the Blowfish algorithm in Output Feedback (OFB) mode. By developing a bash script that iterates through a provided dictionary wordlist, OpenSSL can be used to systematically attempt decryption. The script's success hinges on identifying the specific dictionary word used as key, thereby restoring access to the critical data for Hands Hardy Hardware.
+Following the comparative analysis of encryption modes, this section focuses on real-world recovery scenarios involving an encrypted administrative file left by a previous administrator. To retrieve the contents of catalina.txt.secret, leveraging the known parameters of the Blowfish algorithm in Output Feedback (OFB) mode. By developing a bash script that iterates through a provided dictionary wordlist, OpenSSL can be used to systematically attempt decryption. The script's success hinges on identifying the specific dictionary word used as key, thereby restoring access to the critical data for the company.
 
 ```bash
 nano crackCatalina.sh
@@ -128,7 +128,7 @@ chmod 700 crackCatalina.sh     # Allowed just the user to run the bash script
 
 ## 4. Encrypted Webpages
 
-The focus shifts to securing internal network communications for the intranet site www.handshardyhardware.com. To transition the web service from unencrypted HTTP to secure HTTPS, a structured Public Key Infrastructure process is implemented. This involves establishing a local Root Certificate Authority (CA), generating a 4096-bit RSA key pair, and fulfilling a Certificate Signing Request (CSR) to produce a self-signed X.509 certificate. By configuring Apache2 virtual hosts to utilize port 443 and the newly generated credentials, the site is successfully served over an encrypted connection, fulfilling the security requirements for Hands Hardy Hardware's internal operations.
+The focus shifts to securing internal network communications for the company's intranet site. To transition the web service from unencrypted HTTP to secure HTTPS, a structured Public Key Infrastructure process is implemented. This involves establishing a local Root Certificate Authority (CA), generating a 4096-bit RSA key pair, and fulfilling a Certificate Signing Request (CSR) to produce a self-signed X.509 certificate. By configuring Apache2 virtual hosts to utilize port 443 and the newly generated credentials, the site is successfully served over an encrypted connection, fulfilling the security requirements for the company's internal operations.
 
 **Key commands**
 
@@ -138,24 +138,24 @@ openssl genrsa -out MyRootCA.key 4096
 openssl req -x509 -new -nodes -key MyRootCA.key -sha256 -days 1024 -out MyRootCA.pem
 
 # Server key, CSR, and CA-signed certificate
-openssl genrsa -out handshardy.key 2048
-openssl req -new -key handshardy.key -out handshardy.csr
-openssl x509 -req -in handshardy.csr -CA MyRootCA.pem -CAkey MyRootCA.key -CAcreateserial -out handshardy.crt -days 500 -sha256
+openssl genrsa -out server.key 2048
+openssl req -new -key server.key -out server.csr
+openssl x509 -req -in server.csr -CA MyRootCA.pem -CAkey MyRootCA.key -CAcreateserial -out server.crt -days 500 -sha256
 
 # Apache2: <VirtualHost *:443>, SSLEngine on, SSLCertificateFile, SSLCertificateKeyFile
-sudo nano /etc/apache2/sites-available/handshardyhardware.conf
+sudo nano /etc/apache2/sites-available/company-site.conf
 sudo a2enmod ssl
 sudo systemctl restart apache2
 
 # Verify the certificate
-openssl x509 -in handshardy.crt -text -noout
+openssl x509 -in server.crt -text -noout
 ```
 
 | Created Root Certificate Authority | The official signed the user's request |
 |:---:|:---:|
 | ![root ca](images/12-root-ca.png) | ![signed](images/13-signed-cert.png) |
 
-| Changed settings of the config file so the website can use HTTPS | Front page of the company's website |
+| Changed settings of the config file so the website can use HTTPS | Front page of the company's website served over HTTPS |
 |:---:|:---:|
 | ![apache](images/14-apache-ssl-config.png) | ![site](images/16-https-site.png) |
 
@@ -174,9 +174,9 @@ openssl x509 -in handshardy.crt -text -noout
 
 Creation of a Root CA occurred at the moment a self-signed certificate was generated using the `openssl genrsa` command to create a private key (MyRootCA.key). The x509 flag was also used to create the Root Certificate. Use of this flag establishes certificate authority status rather than regular user status.
 
-Generation of the Certificate Signing Request (CSR) occurred by running the `openssl req -new` command. This command used the private key (handshardy.key) and combined it with additional identifying information such as the website URL, organization name, and location. The process produced the file handshardy.csr, which contains the public key associated with the identity, but never the private key. This step allows identity verification and enables submission of a request for an official certificate.
+Generation of the Certificate Signing Request (CSR) occurred by running the `openssl req -new` command. This command used the private key (server.key) and combined it with additional identifying information such as the website URL, organization name, and location. The process produced the file server.csr, which contains the public key associated with the identity, but never the private key. This step allows identity verification and enables submission of a request for an official certificate.
 
-Signing of the CSR occurred through execution of the `openssl x509 -req` command, which combined the certificate request with the Root CA authority. This process created the file handshardy.crt, which allows computers to trust the Root CA and verify that the certificate is authentic.
+Signing of the CSR occurred through execution of the `openssl x509 -req` command, which combined the certificate request with the Root CA authority. This process created the file server.crt, which allows computers to trust the Root CA and verify that the certificate is authentic.
 
 A browser warning appears when accessing the website because the Root CA is not pre-installed in the browser's list of trusted authorities. Browsers cannot verify a certificate unless the certificate originates from a known and audited public Certificate Authority. Resolution requires importing the Root CA into the browser's trusted certificate store. After the import, the browser displays a lock symbol next to the URL, indicating that the connection is trusted.
 
@@ -227,7 +227,7 @@ The team executed John the Ripper to crack the unshadowed file, which was create
 
 When the command `john --show` was executed, the results indicated that the software did not manage to crack any of the passwords. A primary reason for this outcome could be that the tool was not allotted sufficient time; while the audit ran for a full week, the search space may have been too large for the VM's CPU to process.
 
-**John the Ripper vs. Hashcat:** The main difference between John the Ripper and Hashcat is that John is a CPU-based cracker that automatically detects hash types and utilizes a single-crack mode to guess passwords based on account metadata. Conversely, Hashcat is a GPU-based cracker designed for large-scale parallel processes, capable of handling millions of guesses per second. Regarding the resources available Hands Hardy Hardware (HaHaHa), John is the recommended tool. This is due to the VM lacking direct access to a GPU, making John the optimal choice for CPU performance. Furthermore, since the lab required a week-long execution, John offered lower power consumption and greater stability compared to the hardware-intensive nature of Hashcat.
+**John the Ripper vs. Hashcat:** The main difference between John the Ripper and Hashcat is that John is a CPU-based cracker that automatically detects hash types and utilizes a single-crack mode to guess passwords based on account metadata. Conversely, Hashcat is a GPU-based cracker designed for large-scale parallel processes, capable of handling millions of guesses per second. Regarding the resources available to the company, John is the recommended tool. This is due to the VM lacking direct access to a GPU, making John the optimal choice for CPU performance. Furthermore, since the lab required a week-long execution, John offered lower power consumption and greater stability compared to the hardware-intensive nature of Hashcat.
 
 ---
 
