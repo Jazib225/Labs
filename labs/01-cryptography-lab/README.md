@@ -7,10 +7,8 @@
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-Linux-E95420?logo=ubuntu&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-Completed-success)
 
-> **Course:** CNIT 27000 (Purdue University) · **Team:** Jazib Qureshi, Samantha Cabrera · **Completed:** March 2026
-
 ---
-
+f
 ## 🎯 Objective
 
 In this lab, the team was tasked with assisting in the administration of a start-up tech firm. The work included updating the system's cryptographic libraries and comparing symmetric encryption modes, such as ECB and CFB, to demonstrate data pattern leakage. A secure webpage was also established by generating a self-signed Root CA and configuring an Apache2 Virtual Host to serve content over HTTPS on port 443. The lab concluded with a password audit using John the Ripper and verification of file integrity through the Blake2b512 algorithm.
