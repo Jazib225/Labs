@@ -1,4 +1,4 @@
-# Lab 01: Cryptolab — Applied Cryptography with OpenSSL
+# Cryptolab — Applied Cryptography with OpenSSL
 
 ![OpenSSL](https://img.shields.io/badge/OpenSSL-1.1.1w-721412?logo=openssl&logoColor=white)
 ![Apache](https://img.shields.io/badge/Apache2-HTTPS%20%2F%20TLS-D22128?logo=apache&logoColor=white)
@@ -22,9 +22,6 @@ In this lab, the team was tasked with assisting in the administration of a start
 | **GIMP / `dd`** | Created the BMP logo and rebuilt encrypted images with the original header |
 | **Nutanix** | Recovery point before making system changes |
 
-## 🖥️ Environment
-Ubuntu Linux VM (`cyberstudent@CNIT270-Spring-2026`) hosted on Nutanix.
-
 ## 📑 Contents
 1. [OpenSSL Installation](#1-openssl-installation)
 2. [Modes of Operation (ECB vs. CFB)](#2-modes-of-operation-ecb-vs-cfb)
@@ -38,7 +35,7 @@ Ubuntu Linux VM (`cyberstudent@CNIT270-Spring-2026`) hosted on Nutanix.
 
 ## 1. OpenSSL Installation
 
-Before starting the encryption phase of the lab, it is essential to ensure the environment is properly configured and secure. The following steps detail the process of protecting the current system state by creating a recovery point, followed by manual installation and configuration of OpenSSL 1.1.1w from source to provide the specific cryptographic capabilities required for upcoming tasks.
+Created a recovery point, then manually installed and configured OpenSSL 1.1.1w from source to provide the specific cryptographic capabilities required for upcoming tasks.
 
 **Key commands**
 
@@ -57,15 +54,13 @@ source /etc/environment
 /usr/local/ssl/bin/openssl version -a       # Prints OpenSSL version information
 ```
 
-| Ran the config script, allowing source code to compile | Verified that OpenSSL has been installed correctly |
-|:---:|:---:|
-| ![config](images/01-openssl-config.png) | ![version](images/02-openssl-version-verified.png) |
+> 🖼️ *Ran the config script, allowing source code to compile · Verified that OpenSSL has been installed correctly*
 
 ---
 
 ## 2. Modes of Operation (ECB vs. CFB)
 
-With the custom installation of OpenSSL 1.1.1w finalized and the system environment successfully configured, the focus shifts to the practical application of cryptographic modes. To address the security concerns regarding the proposed use of Camellia-256 in Electronic Code Book (ECB) mode, a series of image processing and encryption tasks were performed. By generating a custom BMP company logo image and applying both ECB and Cipher Feedback (CFB) modes, a visual comparison can be established to demonstrate the structural vulnerabilities of ECB mode versus the diffusion provided by CFB.
+To address the security concern around using Camellia-256 in Electronic Code Book (ECB) mode, a custom BMP company logo was encrypted in both ECB and Cipher Feedback (CFB) modes to visually demonstrate the structural vulnerabilities of ECB versus the diffusion provided by CFB.
 
 **Key commands**
 
@@ -79,13 +74,11 @@ With the custom installation of OpenSSL 1.1.1w finalized and the system environm
 (dd if=logo.bmp count=138 bs=1; dd if=logo_cfb.bin skip=138 bs=1) > cfb_final.bmp
 ```
 
-| Created logo on gimp | Verified ECB encryption performed on the logo | Verified Cipher Feedback encryption performed on the logo |
-|:---:|:---:|:---:|
-| ![logo](images/03-gimp-logo.png) | ![ecb](images/04-ecb-encrypted-logo.png) | ![cfb](images/05-cfb-encrypted-logo.png) |
+> 🖼️ *Created logo on gimp · Verified ECB encryption performed on the logo · Verified Cipher Feedback encryption performed on the logo*
 
 ### Analysis
 
-ECB mode is considered insecure because it encrypts identical plaintext blocks into identical ciphertext blocks. This lack of randomization causes the original structure and repeating patterns of an image to remain visible even after encryption. In contrast, CFB mode uses a chaining mechanism where each ciphertext block depends on the previous one. This process eliminates visible patterns and produces a randomized output, providing significantly stronger confidentiality by preventing structural data leakage. Therefore, CFB should be used instead of ECB because ECB leaks structural patterns and does not provide semantic security.
+ECB mode is insecure because it encrypts identical plaintext blocks into identical ciphertext blocks, so the original structure and repeating patterns of an image remain visible even after encryption. CFB mode uses a chaining mechanism where each ciphertext block depends on the previous one, eliminating visible patterns and producing a randomized output. Therefore, CFB should be used instead of ECB because ECB leaks structural patterns and does not provide semantic security.
 
 <details>
 <summary><b>How the <code>dd</code> header-replacement command works</b></summary>
@@ -94,21 +87,11 @@ ECB mode is considered insecure because it encrypts identical plaintext blocks i
 The command `(dd if=w count=y; dd if=x skip=y) > z` was used to replace the header. Both commands were split with a semicolon and start with dd, which simply stands for converting and copying a file that the user has declared. The first portion of the command states that the system should extract y blocks from the file w, essentially copying a certain number of lines from the original file w. Then, the second portion of the command makes the system copy everything from the file x, only starting after the first y blocks are declared. The skip command was used to skip a certain number of lines that the user wants to copy to limit how much the system is actually going to hold on to. The outside parentheses portion of the command tries to combine both the outputs from the first and second parts, and put it into the file z. This entire command was used in order to preserve the file header while also replacing the data portion, which came from the encrypted file.
 </details>
 
-<details>
-<summary><b>📊 Presentation: Comparison of ECB and CFB Modes in Image Encryption</b></summary>
-<br>
-
-![Slide 1](images/06-slide-overview.png)
-![Slide 2](images/07-slide-ecb.png)
-![Slide 3](images/08-slide-cfb.png)
-![Slide 4](images/09-slide-findings.png)
-</details>
-
 ---
 
 ## 3. Password Protected File
 
-Following the comparative analysis of encryption modes, this section focuses on real-world recovery scenarios involving an encrypted administrative file left by a previous administrator. To retrieve the contents of catalina.txt.secret, leveraging the known parameters of the Blowfish algorithm in Output Feedback (OFB) mode. By developing a bash script that iterates through a provided dictionary wordlist, OpenSSL can be used to systematically attempt decryption. The script's success hinges on identifying the specific dictionary word used as key, thereby restoring access to the critical data for the company.
+Recovered the contents of catalina.txt.secret, left encrypted by a previous administrator using Blowfish in Output Feedback (OFB) mode, with a bash script that iterates through a dictionary wordlist and uses OpenSSL to attempt decryption until the correct key is identified.
 
 ```bash
 nano crackCatalina.sh
@@ -116,15 +99,13 @@ chmod 700 crackCatalina.sh     # Allowed just the user to run the bash script
 ./crackCatalina.sh
 ```
 
-| Code for the script to find the passwords | Contents of decrypted file |
-|:---:|:---:|
-| ![script](images/10-crack-script.png) | ![decrypted](images/11-decrypted-file.png) |
+> 🖼️ *Code for the script to find the passwords · Contents of decrypted file*
 
 ---
 
 ## 4. Encrypted Webpages
 
-The focus shifts to securing internal network communications for the company's intranet site. To transition the web service from unencrypted HTTP to secure HTTPS, a structured Public Key Infrastructure process is implemented. This involves establishing a local Root Certificate Authority (CA), generating a 4096-bit RSA key pair, and fulfilling a Certificate Signing Request (CSR) to produce a self-signed X.509 certificate. By configuring Apache2 virtual hosts to utilize port 443 and the newly generated credentials, the site is successfully served over an encrypted connection, fulfilling the security requirements for the company's internal operations.
+To move the company's intranet site from HTTP to HTTPS, a Public Key Infrastructure process was implemented: a local Root Certificate Authority (CA), a 4096-bit RSA key pair, and a Certificate Signing Request (CSR) producing a self-signed X.509 certificate. Apache2 virtual hosts were then configured on port 443 to serve the site over an encrypted connection.
 
 **Key commands**
 
@@ -147,42 +128,21 @@ sudo systemctl restart apache2
 openssl x509 -in server.crt -text -noout
 ```
 
-| Created Root Certificate Authority | The official signed the user's request |
-|:---:|:---:|
-| ![root ca](images/12-root-ca.png) | ![signed](images/13-signed-cert.png) |
+> 🖼️ *Created Root Certificate Authority · The official signed the user's request*
 
-| Changed settings of the config file so the website can use HTTPS | Front page of the company's website served over HTTPS |
-|:---:|:---:|
-| ![apache](images/14-apache-ssl-config.png) | ![site](images/16-https-site.png) |
-
-<details>
-<summary><b>More screenshots: browser warning & certificate details</b></summary>
-<br>
-
-**Accepted security risks in order to enter the website**
-![warning](images/15-browser-warning.png)
-
-**Verified all content is correct on the Certificate Signing Request and the Root CA**
-![cert](images/17-cert-details.png)
-</details>
+> 🖼️ *Changed settings of the config file so the website can use HTTPS · Front page of the company's website served over HTTPS*
 
 ### Analysis
 
-Creation of a Root CA occurred at the moment a self-signed certificate was generated using the `openssl genrsa` command to create a private key (MyRootCA.key). The x509 flag was also used to create the Root Certificate. Use of this flag establishes certificate authority status rather than regular user status.
+The Root CA was created when a self-signed certificate was generated with `openssl genrsa` to make the private key (MyRootCA.key), the x509 flag establishing certificate-authority status. The CSR was generated with `openssl req -new`, combining the private key (server.key) with identifying information to produce server.csr, which contains the public key but never the private key. Signing the CSR with `openssl x509 -req` combined it with the Root CA authority to create server.crt, letting computers trust the Root CA and verify the certificate is authentic.
 
-Generation of the Certificate Signing Request (CSR) occurred by running the `openssl req -new` command. This command used the private key (server.key) and combined it with additional identifying information such as the website URL, organization name, and location. The process produced the file server.csr, which contains the public key associated with the identity, but never the private key. This step allows identity verification and enables submission of a request for an official certificate.
-
-Signing of the CSR occurred through execution of the `openssl x509 -req` command, which combined the certificate request with the Root CA authority. This process created the file server.crt, which allows computers to trust the Root CA and verify that the certificate is authentic.
-
-A browser warning appears when accessing the website because the Root CA is not pre-installed in the browser's list of trusted authorities. Browsers cannot verify a certificate unless the certificate originates from a known and audited public Certificate Authority. Resolution requires importing the Root CA into the browser's trusted certificate store. After the import, the browser displays a lock symbol next to the URL, indicating that the connection is trusted.
-
-A self-signed Certificate Authority differs from a public Certificate Authority in the level of trust and distribution. A self-signed CA requires manual installation and approval by users or system administrators, while a public CA is automatically trusted by major browsers and operating systems. Both approaches provide the same level of encryption; however, the trust model differs. Self-signed certificates are typically used for laboratories, development environments, or internal systems, whereas public Certificate Authorities are required for services on the open internet.
+A browser warning appears because the Root CA is not pre-installed in the browser's trusted authorities; importing it into the trusted store resolves this and displays the lock symbol. A self-signed CA requires manual installation and approval, whereas a public CA is trusted automatically by major browsers and operating systems — both provide the same encryption, but self-signed certs suit labs and internal systems while public CAs are required on the open internet.
 
 ---
 
 ## 5. Cracking Passwords
 
-This section outlines the steps for auditing internal password strength through a simulated cracking attack. To evaluate the resilience of system credentials, John the Ripper is utilized to target a shadowed password file containing both simple dictionary-based and complex multi-word passwords. This process involves "unshadowing" the system files to prepare the hashes for analysis and executing a long-term audit (intended to run for at least a week) to determine which password configurations are most vulnerable.
+Audited internal password strength by running John the Ripper against an unshadowed password file of both simple dictionary-based and complex multi-word passwords — a long-term audit (intended to run at least a week) to determine which configurations are most vulnerable.
 
 **Key commands**
 
@@ -199,9 +159,7 @@ john --format=crypt unshadowed.txt                       # John uses the system'
 john --show unshadowed.txt                               # Retrieve the cracked passwords from the file
 ```
 
-| Ran John the Ripper for 7 days | Displayed how many passwords were cracked |
-|:---:|:---:|
-| ![john](images/19-john-run.png) | ![show](images/20-john-show.png) |
+> 🖼️ *Ran John the Ripper for 7 days · Displayed how many passwords were cracked*
 
 | User | Password | Password Cracked? | Time |
 |------|----------|:-----------------:|:----:|
@@ -219,17 +177,15 @@ john --show unshadowed.txt                               # Retrieve the cracked 
 
 ### Analysis
 
-The team executed John the Ripper to crack the unshadowed file, which was created by combining the passwd and shadow files. By utilizing the `--format=crypt` flag, the process was forced to use the traditional hashing algorithm built into the system. As the work was performed within the Virtual Machine, John was specifically chosen to leverage the performance of the CPU. The use of the crypt format bypassed the auto-detect phase–where the software typically attempts to identify several different hash types–thereby preventing a reduction in guesses per second and saving critical CPU cycles.
+The `--format=crypt` flag forced the system's traditional hashing algorithm and bypassed the auto-detect phase, saving CPU cycles; running inside a VM, John was chosen to leverage the CPU. `john --show` indicated none of the passwords were cracked — most likely because the search space was too large for the VM's CPU within the week it ran.
 
-When the command `john --show` was executed, the results indicated that the software did not manage to crack any of the passwords. A primary reason for this outcome could be that the tool was not allotted sufficient time; while the audit ran for a full week, the search space may have been too large for the VM's CPU to process.
-
-**John the Ripper vs. Hashcat:** The main difference between John the Ripper and Hashcat is that John is a CPU-based cracker that automatically detects hash types and utilizes a single-crack mode to guess passwords based on account metadata. Conversely, Hashcat is a GPU-based cracker designed for large-scale parallel processes, capable of handling millions of guesses per second. Regarding the resources available to the company, John is the recommended tool. This is due to the VM lacking direct access to a GPU, making John the optimal choice for CPU performance. Furthermore, since the lab required a week-long execution, John offered lower power consumption and greater stability compared to the hardware-intensive nature of Hashcat.
+**John the Ripper vs. Hashcat:** John is a CPU-based cracker that auto-detects hash types and uses a single-crack mode based on account metadata, while Hashcat is GPU-based for large-scale parallel cracking. With no GPU on the VM, John is the recommended tool here — better CPU performance, lower power consumption, and greater stability over a week-long run than the hardware-intensive Hashcat.
 
 ---
 
 ## 6. Salted Passwords
 
-Moving the initial audit, this section shifts to the underlying cryptographic mechanisms that protect stored credentials, specifically the use of salts. To observe these implications firsthand, an experiment was conducted by synchronizing all system passwords to match the cyberstudent's plain text string. By analyzing the resulting variations in the /etc/shadow file, the role of unique salts in preventing identical passwords from producing identical hashes becomes evident.
+To show how unique salts prevent identical passwords from producing identical hashes, every system account was set to the same plaintext password and the resulting /etc/shadow entries were compared.
 
 ```bash
 awk -F: '$3 >= 1000 {print $1}' /etc/passwd   # Identify users with UID >= 1000
@@ -237,9 +193,7 @@ sudo passwd alice                              # Repeated for every user, same p
 sudo cat /etc/shadow
 ```
 
-| Filtered /etc/passwd using awk to identify users with UID >= 1000 | Displayed the content of /etc/shadow |
-|:---:|:---:|
-| ![awk](images/21-awk-users.png) | ![shadow](images/22-shadow-salts.png) |
+> 🖼️ *Filtered /etc/passwd using awk to identify users with UID >= 1000 · Displayed the content of /etc/shadow*
 
 Every account was given the same plaintext password, **"Little Red Riding Hood"**, and every account still ended up with a different salt and a different hash:
 
@@ -261,17 +215,15 @@ Every account was given the same plaintext password, **"Little Red Riding Hood"*
 
 ### Analysis
 
-Password salts are randomly generated values that are added to a password before it is hashed. The purpose of a salt is to ensure that identical passwords do not produce identical hash values, which strengthens password security. In Linux systems, the salt value is stored as part of the hashed password entry within the /etc/shadow file.
+A salt is a random value added to a password before hashing so that identical passwords do not produce identical hashes; in Linux it is stored as part of the hashed entry in /etc/shadow. On each password change, the system pairs a unique random salt with the plaintext and hashes it with yescrypt, so even identical passwords yield completely different hashes. This defeats rainbow-table lookups and forces attackers to crack each account separately, greatly increasing the time and compute required.
 
-When a user creates or updates a password, the system generates a unique random salt and combines it with the plaintext password. This combined value is then processed using a secure hashing algorithm, Yescrypt, to produce the stored hash. Because each password is paired with a different salt, even users who select the same password will have completely different hash values stored in the system. This approach helps protect against attacks such as rainbow table lookups and makes large-scale password cracking significantly more difficult. Attackers cannot rely on a single precomputed database of hashes to crack many passwords at once. As a result, an attacker must generate hashes separately for every individual account, which greatly increases the time and computational resources for large-scale attacks.
-
-However, salting alone does not prevent brute-force or dictionary attacks. An attacker can still attempt password guesses and compute hashes dynamically to check for matches. If a password is weak, short, or commonly used, it may still be discovered despite the presence of salt. For this reason, salts are most effective when combined with strong hashing algorithms and complex, unpredictable passwords to provide stronger protection against password-cracking attempts.
+However, salting alone does not prevent brute-force or dictionary attacks — a weak, short, or commonly used password can still be discovered. Salts are most effective combined with strong hashing algorithms and complex, unpredictable passwords.
 
 ---
 
 ## 7. File Integrity Checking
 
-Expanding on system-level security, the final task addresses the growing threat of supply chain attacks by implementing file integrity verification. Because attackers often compromise trusted sources to distribute malicious code, it is critical to verify that the files remain unaltered during transit. This section outlines the steps taken with the use of the Blake2b512 hashing algorithm via OpenSSL to compare server-side hashes against locally computed values for three specific files. By analyzing these cryptographic fingerprints, any unauthorized modifications can be detected, allowing for a technical evaluation of why hash mismatches occur and the formulation of safe user-response protocols for compromised downloads.
+To defend against supply chain attacks, file integrity was verified by computing BLAKE2b-512 hashes with OpenSSL and comparing them against the expected values for three files, so any unauthorized modification could be detected.
 
 ```bash
 unzip crypto_hashes.zip
@@ -283,12 +235,8 @@ openssl dgst -blake2b512 song.mp3
 ```
 
 **Viewed expected hash values in hashes.txt**
-![expected](images/23-expected-hashes.png)
 
 **Computed Blake2b512 hashes for image.gif, message.txt, and song.mp3**
-![image.gif](images/24-hash-image.png)
-![message.txt](images/25-hash-message.png)
-![song.mp3](images/26-hash-song.png)
 
 | File | Expected hash vs. Computed hash | Match? |
 |------|:-------------------------------:|:------:|
@@ -300,9 +248,7 @@ openssl dgst -blake2b512 song.mp3
 
 ### Analysis
 
-The computed hash values were compared with the expected values listed in the provided hashes.txt file. Because the computed hashes matched the expected values for all three files, this confirms that the files were not modified during the download or transfer process. Even a small change to a file would produce a completely different hash value.
-
-If the hashes had not matched, it would indicate that the file may have been corrupted, altered, or replaced with malicious content. For this reason, it's recommended to verify cryptographic hashes as it's an important step for confirming the integrity and authenticity of downloaded software and protecting against potential supply chain attacks.
+All three computed hashes matched the expected values in hashes.txt, confirming the files were not modified during download or transfer — even a small change would produce a completely different hash. A mismatch would indicate corruption, alteration, or malicious replacement, which is why verifying cryptographic hashes is an important step for confirming the integrity and authenticity of downloaded software and protecting against supply chain attacks.
 
 ---
 
