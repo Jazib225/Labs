@@ -23,8 +23,7 @@ An authorized spear phishing simulation against a fictional client company in an
 
 ## 📑 Contents
 1. [Created a Phishing Campaign](#1-created-a-phishing-campaign)
-2. [Non-Standard Phishing Attacks](#2-non-standard-phishing-attacks)
-3. [Protections Against Phishing](#3-protections-against-phishing)
+2. [Protections Against Phishing](#2-protections-against-phishing)
 
 ---
 
@@ -109,31 +108,7 @@ The team enabled the Apache SSL module and generated a self-signed TLS certifica
 
 ---
 
-## 2. Non-Standard Phishing Attacks
-
-Examined three documented phishing campaigns from recent FBI and government threat intelligence that subvert even careful users, and built an awareness presentation from them for non-technical employees (accounting, sales, reception) who remain high-value social-engineering targets. All three were chosen for their documented real-world impact.
-
-### First Analysis — FBI Account Takeover via Financial Institution Impersonation
-
-Documented in a November 2025 FBI Public Service Announcement. Attackers impersonated trusted institutions (banks and law enforcement) that people respond to without question, and used a two-person structure — a fake bank rep handing the victim to a fake law-enforcement officer — so no single contact felt suspicious. SEO-positioned fraudulent search ads put their sites at the top of results, bypassing the email-click step entirely. The campaign produced 5,100+ complaints and losses exceeding $262 million since January 2025.
-
-**Mitigate / recognize:** bookmark the bank's site instead of searching, and hang up on any unsolicited "bank" or "law enforcement" call, calling back on a number from the official website. Any unsolicited request for MFA codes, OTPs, or credentials is an automatic red flag — legitimate institutions never ask over the phone.
-
-### Second Analysis — CISA Impersonation Scam
-
-Reported by TechRadar after a June 2024 CISA warning. Attackers used the real names and titles of actual CISA employees, making the impersonation hard to detect, and leaned on authority since victims rarely question a cybersecurity agency. They demanded secrecy so victims couldn't seek a second opinion. They also used physical couriers to collect gold and precious metals instead of wire transfers, making recovery nearly impossible since physical assets are far harder to trace.
-
-**Mitigate / recognize:** no government agency will ever ask you to wire money, buy gold, or keep a conversation secret. Demands for urgency, physical assets, or secrecy are immediate fraud indicators — hang up and verify using a number from the agency's official website.
-
-### Third Analysis — Government Official Impersonation for Permit Scams
-
-Documented in a March 2026 FBI Public Service Announcement. It leveraged public permit records to target people with active land-use applications, so emails carried the victim's real property address, actual case numbers, and correct official names. Professional formatting, government imagery, and timing during active processing added believability, while subtle fake domains like `@usa.com` (instead of `.gov`) went unnoticed by non-technical recipients. Payment was demanded via wire, P2P apps, or cryptocurrency — all irreversible once sent.
-
-**Mitigate / recognize:** verify every payment request by calling the government office directly using a number from the official city or county website, never the email. An emailed invoice demanding wire, P2P, or crypto — especially with no phone contact — is a red flag; confirm the domain ends in `.gov` first.
-
----
-
-## 3. Protections Against Phishing
+## 2. Protections Against Phishing
 
 Summarized the three email-authentication frameworks that protect a domain against phishing (DMARC, DKIM, SPF) and inspected the DMARC policies of four domains with the dmarcian Inspector. Their presence or absence directly determines how exploitable a domain is as a phishing vector.
 
