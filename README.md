@@ -8,14 +8,14 @@ Hands-on cybersecurity labs I have completed and documented, spanning offense an
 
 | # | Lab | Focus Area | Tools |
 |---|-----|------------|-------|
-| 01 | [**Cryptolab**](labs/01-cryptography-lab/README.md) | Applied Cryptography, PKI, Password Auditing | OpenSSL, Apache2, John the Ripper, Bash |
-| 02 | [**Phishing**](labs/02-phishing-lab/README.md) | Social Engineering, Threat Intel, Email Auth | Apache2, OpenSSL, DMARC/DKIM/SPF |
-| 03 | [**Network Security**](labs/03-network-security-lab/README.md) | Traffic Analysis, Eavesdropping, Tunneling, DoS | Wireshark, Nmap, SSH, hping3 |
-| 04 | [**SQL Injection**](labs/04-sql-injection-lab/README.md) | Web Exploitation, PHP/MySQL, Prepared Statements | MySQL, PHP, curl, LAMP |
-| 05 | [**OAuth 2.0 & X.509**](labs/05-oauth-x509-lab/README.md) | Certificates, OAuth Flow, API Access, Bearer Tokens | OpenSSL, Google Cloud, Postman |
-| 06 | [**IoT Security**](labs/06-iot-security-lab/README.md) | AWS IoT Core, MQTT, Raspberry Pi, Dictionary Attack | AWS IoT, MQTT, Hydra, Crunch |
-| 07 | [**Penetration Testing**](labs/07-pentest-metasploit-dvwa-lab/README.md) | Nmap, SQLi, XSS, Session Hijacking, Exploitation | Metasploit, Nmap, DVWA, Kali |
-| 08 | [**Linux OS Hardening**](labs/08-linux-hardening-lab/README.md) | Firewall, SSH/Apache/MySQL Hardening, AIDE, Account Audit | UFW, Nmap, AIDE, Ubuntu |
+| 01 | [**Cryptolab**](labs/Cryptolab.md) | Applied Cryptography, PKI, Password Auditing | OpenSSL, Apache2, John the Ripper, Bash |
+| 02 | [**Phishing**](labs/Phishing.md) | Social Engineering, Threat Intel, Email Auth | Apache2, OpenSSL, DMARC/DKIM/SPF |
+| 03 | [**Network Security**](labs/Network%20Security.md) | Traffic Analysis, Eavesdropping, Tunneling, DoS | Wireshark, Nmap, SSH, hping3 |
+| 04 | [**SQL Injection**](labs/SQL%20Injection.md) | Web Exploitation, PHP/MySQL, Prepared Statements | MySQL, PHP, curl, LAMP |
+| 05 | [**OAuth 2.0 & X.509**](labs/OAuth%20x509.md) | Certificates, OAuth Flow, API Access, Bearer Tokens | OpenSSL, Google Cloud, Postman |
+| 06 | [**IoT Security**](labs/IoT%20Security.md) | AWS IoT Core, MQTT, Raspberry Pi, Dictionary Attack | AWS IoT, MQTT, Hydra, Crunch |
+| 07 | [**Penetration Testing**](labs/Pentest.md) | Nmap, SQLi, XSS, Session Hijacking, Exploitation | Metasploit, Nmap, DVWA, Kali |
+| 08 | [**Linux OS Hardening**](labs/OS%20Hardening.md) | Firewall, SSH/Apache/MySQL Hardening, AIDE, Account Audit | UFW, Nmap, AIDE, Ubuntu |
 
 ---
 
